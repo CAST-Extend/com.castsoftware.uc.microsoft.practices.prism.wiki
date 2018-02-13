@@ -7,11 +7,12 @@ The extension is published under GNU LGPL v3 open source license
 This extension adds support for **Microsoft Practices Prism Library**.
 It manages the following aspects:
 * Create links for :
-  - Commanding (DelegateCommand)
+  - Mvvm Commanding (DelegateCommand)
   
 
 # In what situation should you install this extension?
-When your .NET application uses **Microsoft Practices Prism Library**, with usage of DelegateCommand.
+When your .NET application uses **Microsoft Practices Prism Library**, with usage of Mvvm's DelegateCommand.
+See [Creating a Delegate Command](https://msdn.microsoft.com/en-us/library/ff921122(v=pandp.40).aspx)
 
 ## Use cases
 
@@ -93,7 +94,7 @@ none
 ## List of links between custom objects
 | link type       | Caller type     | Callee type     | Comment                                                         | 
 | ----------------|:----------------|:----------------|:----------------------------------------------------------------|
-| calllink        | C# Method         |  C# Method    |  <explain the criteria for link creation >                      |
+| calllink        | C# Method       |  C# Method      |  <explain the criteria for link creation >                      |
 
 ## Sample graphical view in Enlighten
 
