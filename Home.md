@@ -4,17 +4,14 @@ Welcome to the com.castsoftware.uc.microsoft.practices.prism wiki!
 The extension is published under GNU LGPL v3 open source license
 
 # Introduction
-This extension adds support for **DWR (Direct Web Remoting**.
+This extension adds support for **Microsoft Practices Prism Library**.
 It manages the following aspects:
-* Create objects and links for xxxx :
-  - @ServiceActivator 
+* Create links for :
+  - Commanding (DelegateCommand)
   
-* Parse **dwr.xml** XML file
-  - generates XYZ (to be completed)
-
 
 # In what situation should you install this extension?
-When your JEE application uses **DWR**, Easy Ajax for JAVA.
+When your .NET application uses **Microsoft Practices Prism Library**, with usage of DelegateCommand.
 
 ## Use cases
 
@@ -28,16 +25,16 @@ This extension provides the following support:
 |:-------------------:|:---------:|:------:|:-------:|
 | ![](https://github.com/CAST-Extend/resourceALT/blob/master/check.png) | ![](https://github.com/CAST-Extend/resourceALT/blob/master/check.png) | ![](https://github.com/CAST-Extend/resourceALT/blob/master/error.png) | ![](https://github.com/CAST-Extend/resourceALT/blob/master/error.png)| 
 
-# Spring Integration versions compatibility
+# Microsoft Practices Prism Library versions compatibility
 
-This extension is compatible with following versions of Spring Integration:
+This extension is compatible with following versions of Microsoft Practices Prism Library:
 
-| Spring Integration version   | Supported | Comment |
+| Microsoft Practices Prism Library version   | Supported | Comment |
 | -----------------------------|:---------:|:--------|
-| DWR 1.0.x          |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |   |
-| DWR 2.0.x          |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |   |
-
-
+| Prism 5.0                    |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  | not tested  |
+| Prism 4.1                    |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  | used for the development  |
+| Prism 4.0                    |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |   |
+| Prism 2.x                    |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |  not tested |
 
 # CAST AIP compatibility
 
@@ -54,7 +51,7 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 
 # Configuration instructions
 
-Once registered (Manage Extension with Server Manager), this extension is integrated to the normal process of a JEE analysis.
+Once registered (Manage Extension with Server Manager), this extension is integrated to the normal process of a .Net analysis.
 
 
 
@@ -63,15 +60,13 @@ Once registered (Manage Extension with Server Manager), this extension is integr
 
 ## Source preparation and analysis configuration instructions
 none.       
-the extension will work both at analysis level (during JEE analysis) as well as at application level (after all analyzers)
+the extension will work at application level (after all analyzers)
 
 
 ## Analysis processing
 
-Analysis will be conducted as follow:       
-* The JEE analyzer will run on the selected source code, and DWR extension will be called to process the annotation.
-  * This task writes in the JEE log file, important to check.          
-* The application level part will run on the selected source code, and it will process the DWR XML configuration file(s).
+Analysis will be conducted as follow:                
+* The application level part will run on the selected source code, and it will process the .cs file(s).
   * This task writes in the log file "ApplicationExtensions.castlog" from LISA folder. This log is important to check.   
      
 
@@ -85,32 +80,24 @@ Following Warning message is harmless (and expected): you should ignore them
 > Warning	MODULMSG ; Job execution	<a message ...>         
 
 * Check Analysis Unit content
-  * Objects created will be reported in the log. The AU content will also reflect this.
+  * nothing to do, as no object are created.
     
-Sample AU content:
-
-<insert screen-shot of CMS AU content with specific object types created>
-
 
 # What results can you expect?
 
-Custom objects will be created in Analysis Service as follow:
-
 ## List of custom objects
-| ID              | icon     | Custom object type                | 
-| ----------------|:--------:|:----------------------------------|
-| **_2035001_**   |          | some custom object  |
+none
 
 
 
 ## List of links between custom objects
 | link type       | Caller type     | Callee type     | Comment                                                         | 
 | ----------------|:----------------|:----------------|:----------------------------------------------------------------|
-| calllink        | <aType>         |  <aType>        |  <explain the criteria for link creation >                      |
+| calllink        | C# Method         |  C# Method    |  <explain the criteria for link creation >                      |
 
 ## Sample graphical view in Enlighten
 
-<Insert here a representative GV depicting the custom objects created and their links with Java methods>
+<Insert here a representative GV depicting the links between C# methods>
 
 
 ## List of quality rules 
@@ -125,14 +112,19 @@ none
 
 # Limitations and potential enhancements
 
-- add any if known enhancement
+- enhance the log to report number of parsed files, nb of links created
+- manage other parts of the Prism library : CompositeCommand (if needed), Prism.Wpf, Prism.Unity, Prism.Autofac, ...
+
 
 
 # Versions
 
 ## Version 1.0.0 Release Notes
-*  First version , with specific customer extension id. Not packaged.
+*  First version written as part of application onboarding, with specific customer extension id. Not packaged.
 
 ## Version 1.1.0 Release Notes
-*  Update to 1.5.16. Documentation on GitHub. Pubished
+* Update to 1.5.16.
+* New extension id.
+* Documentation on GitHub.
+* First published
 
